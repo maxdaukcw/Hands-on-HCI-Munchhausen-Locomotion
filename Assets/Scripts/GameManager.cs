@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    bool isControllermovement = false;
+    private bool isControllermovement = false;
     private bool isListeningForButtonInput = true;
 
     // Start is called before the first frame update
@@ -20,7 +20,7 @@ public class GameManager : MonoBehaviour
         
     }
 
-    void changeSceneToMain(bool main)
+    public void changeSceneToMain(bool main)
     {
         if(main)
         {
@@ -42,5 +42,10 @@ public class GameManager : MonoBehaviour
             isListeningForButtonInput = false;
             changeSceneToMain(false);
         }
+    }
+
+    public bool getIsControllermovement()
+    {
+        return isControllermovement;
     }
 }
