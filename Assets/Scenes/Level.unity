@@ -130,21 +130,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 371889632750399987, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
+      propertyPath: head
+      value: 
+      objectReference: {fileID: 1419019672}
     - target: {fileID: 5104475514304942478, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
       propertyPath: m_Name
       value: Parkour
       objectReference: {fileID: 0}
     - target: {fileID: 5308101100265634105, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.021964995
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5308101100265634105, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.7353903
+      value: -0.25
       objectReference: {fileID: 0}
     - target: {fileID: 5308101100265634105, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.0406098
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5308101100265634105, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -193,7 +197,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3079277308408948260, guid: 97322802205cfe445b7fb0344f913f4f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.425
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 3079277308408948260, guid: 97322802205cfe445b7fb0344f913f4f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -350,6 +354,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00d8f75b31e9989459c3d5aafad1b5ef, type: 3}
+--- !u!4 &1419019672 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8344203673044356224, guid: 00d8f75b31e9989459c3d5aafad1b5ef, type: 3}
+  m_PrefabInstance: {fileID: 1419019671}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1986646739
 GameObject:
   m_ObjectHideFlags: 0
