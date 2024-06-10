@@ -18,14 +18,19 @@ public class PlayerMovement : MonoBehaviour
     float countdown = 3f;
     bool isCountingDown = false;
 
+    bool canPauseAndUnpause = true;
+    GameManager gameManager;
+    public GameObject finishedText;
+    public TextMeshProUGUI finishedMessage;
+
     bool useMovement = false;
     bool useJoystickControlls = true;
     public float speed = 5f;
-    int pressCounter = 0;
     // Start is called before the first frame update
     void Start()
     {
-        useJoystickControlls = GameObject.FindGameObjectWithTag("Game Manager").GetComponent<GameManager>().getIsControllermovement();
+        gameManager = GameObject.FindGameObjectWithTag("Game Manager").GetComponent<GameManager>();
+        useJoystickControlls = gameManager.getIsControllermovement();
         moveAction = input.actions.FindAction("JoystickControls");
         primaryAction = input.actions.FindAction("PrimaryButton");
     }
@@ -33,37 +38,40 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (useMovement)
+        if (canPauseAndUnpause)
         {
-            Vector2 inputVector;
-            if (useJoystickControlls)
+            if (useMovement)
             {
-                inputVector = moveAction.ReadValue<Vector2>();
-            }
-            else
-            {
-                inputVector = new(head.forward.x, head.forward.y);
-            }
-            Vector3 direction = new(inputVector.x, inputVector.y, 1f); 
-            direction = -speed * Time.deltaTime * direction; // negative speed needed because we move the parkour and not the player
-            parkour.position += direction;
-        }
-        else
-        {
-            if (isCountingDown)
-            {
-                countdown -= Time.deltaTime;
-                if (countdown > 0)
+                Vector2 inputVector;
+                if (useJoystickControlls)
                 {
-                    countdownCounter.text = "" + Mathf.RoundToInt(countdown);
+                    inputVector = moveAction.ReadValue<Vector2>();
                 }
                 else
                 {
-                    isCountingDown = false;
-                    countdown = 3f;
-                    startAndStopText.SetActive(false);
-                    countdownText.SetActive(false);
-                    useMovement = true;
+                    inputVector = new(head.forward.x, head.forward.y);
+                }
+                Vector3 direction = new(inputVector.x, inputVector.y, 1f);
+                direction = -speed * Time.deltaTime * direction; // negative speed needed because we move the parkour and not the player
+                parkour.position += direction;
+            }
+            else
+            {
+                if (isCountingDown)
+                {
+                    countdown -= Time.deltaTime;
+                    if (countdown > 0)
+                    {
+                        countdownCounter.text = "" + Mathf.RoundToInt(countdown);
+                    }
+                    else
+                    {
+                        isCountingDown = false;
+                        countdown = 3f;
+                        startAndStopText.SetActive(false);
+                        countdownText.SetActive(false);
+                        useMovement = true;
+                    }
                 }
             }
         }
@@ -73,17 +81,42 @@ public class PlayerMovement : MonoBehaviour
     {
         if (primaryAction.triggered)
         {
-            if (useMovement)
+            if (canPauseAndUnpause)
             {
-                useMovement = false;
-                startAndStopText.SetActive(true);
+                if (useMovement)
+                {
+                    useMovement = false;
+                    startAndStopText.SetActive(true);
+                }
+                else
+                {
+                    isCountingDown = true;
+                    countdownText.SetActive(true);
+                }
             }
             else
             {
-                isCountingDown = true;
-                countdownText.SetActive(true);
+                gameManager.changeSceneToMain(true);
             }
+        } 
+    }
+
+    public void StopMovementOnFinish(bool finish, int coinCount, int goalCount)
+    {
+        useMovement = false;
+        canPauseAndUnpause = false;
+        startAndStopText.SetActive(false);
+        countdownText.SetActive(false);
+        string message = "You passed "+goalCount+" Goals\nand\ncollected "+coinCount+" Coins\n\nPress \"A\" / \"X\" / \"Home\" to Return to Menu";
+        if (finish)
+        {
+            message = "You finished the parkour\n\n" + message;
         }
-        
+        else
+        {
+            message = "You hit the ground\n\n" + message;
+        }
+        finishedMessage.text = message;
+        finishedText.SetActive(true);
     }
 }

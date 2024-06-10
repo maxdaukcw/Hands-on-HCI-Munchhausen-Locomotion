@@ -11,8 +11,7 @@ GameObject:
   - component: {fileID: 3658243896094682784}
   - component: {fileID: 3930219890724933495}
   - component: {fileID: 5480293933772770947}
-  - component: {fileID: 7078452875539653220}
-  - component: {fileID: 7927159651724783952}
+  - component: {fileID: 2380274858674499516}
   m_Layer: 0
   m_Name: Ground
   m_TagString: Ground
@@ -85,8 +84,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7078452875539653220
-MeshCollider:
+--- !u!65 &2380274858674499516
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -100,40 +99,12 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!54 &7927159651724783952
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3674824824342503749}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
+  serializedVersion: 3
+  m_Size: {x: 10, y: 2.220446e-16, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5104475514304942478
 GameObject:
   m_ObjectHideFlags: 0
@@ -250,6 +221,8 @@ MonoBehaviour:
   startAndStopText: {fileID: 0}
   countdownText: {fileID: 0}
   countdownCounter: {fileID: 0}
+  finishedText: {fileID: 0}
+  finishedMessage: {fileID: 0}
   speed: 5
 --- !u!1001 &189142527950592789
 PrefabInstance:
