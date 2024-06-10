@@ -17,4 +17,4 @@ MonoBehaviour:
   requestsAudioFaceTracking: 1
   telemetryProjectGuid: ec17b8cb-5231-41da-aa1a-438692d59fb0
   bodyTrackingFidelity: 2
-  bodyTrackingJointSet: 1
+  bodyTrackingJointSet: 0

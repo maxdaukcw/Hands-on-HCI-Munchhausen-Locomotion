@@ -590,6 +590,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5978073684699758754, guid: 00d8f75b31e9989459c3d5aafad1b5ef, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7148712471253822564, guid: 00d8f75b31e9989459c3d5aafad1b5ef, type: 3}
       propertyPath: m_Name
       value: OVRCameraRigInteraction Variant
@@ -632,6 +636,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8312664200833756557, guid: 00d8f75b31e9989459c3d5aafad1b5ef, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8602064402381874487, guid: 00d8f75b31e9989459c3d5aafad1b5ef, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -690,6 +698,14 @@ PrefabInstance:
     - target: {fileID: 4842593996833786011, guid: 2736600fbe33a9a4193b4f9e13688b6e, type: 3}
       propertyPath: m_Name
       value: ArmatureSkinningUpdateTPose Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842593996833786011, guid: 2736600fbe33a9a4193b4f9e13688b6e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9148269993822615735, guid: 2736600fbe33a9a4193b4f9e13688b6e, type: 3}
+      propertyPath: _providedSkeletonType
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

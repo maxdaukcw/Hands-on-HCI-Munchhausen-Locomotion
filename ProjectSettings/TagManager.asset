@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 2
   tags:
   - Game Manager
+  - Coin
+  - Goal
+  - Ground
   layers:
   - Default
   - TransparentFX
