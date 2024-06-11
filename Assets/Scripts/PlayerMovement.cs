@@ -23,10 +23,11 @@ public class PlayerMovement : MonoBehaviour
     public GameObject finishedText;
     public TextMeshProUGUI finishedMessage;
 
+    public Canvas selfAdjustingUi;
+
     bool useMovement = false;
     bool useJoystickControlls = true;
     public float speed = 5f;
-    // Start is called before the first frame update
     void Start()
     {
         gameManager = GameObject.FindGameObjectWithTag("Game Manager").GetComponent<GameManager>();

@@ -346,18 +346,18 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 289926052}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.656}
+  m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 0.001, y: 0.001, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2022167258}
   - {fileID: 115895414}
   - {fileID: 1565247910}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1419019672}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 1.082}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1149.5, y: 500.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &708204312 stripped
@@ -395,6 +395,10 @@ PrefabInstance:
       propertyPath: finishedMessage
       value: 
       objectReference: {fileID: 1565247911}
+    - target: {fileID: 371889632750399987, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
+      propertyPath: selfAdjustingUi
+      value: 
+      objectReference: {fileID: 289926055}
     - target: {fileID: 371889632750399987, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
       propertyPath: countdownCounter
       value: 
@@ -656,7 +660,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8344203673044356224, guid: 00d8f75b31e9989459c3d5aafad1b5ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 289926056}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00d8f75b31e9989459c3d5aafad1b5ef, type: 3}
 --- !u!4 &1419019672 stripped
@@ -1045,4 +1052,3 @@ SceneRoots:
   - {fileID: 1986646741}
   - {fileID: 1064286921}
   - {fileID: 1077217455}
-  - {fileID: 289926056}
