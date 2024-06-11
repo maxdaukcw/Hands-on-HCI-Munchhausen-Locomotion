@@ -817,6 +817,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4001427370758552375, guid: 97322802205cfe445b7fb0344f913f4f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4063801269797141420, guid: 97322802205cfe445b7fb0344f913f4f, type: 3}
       propertyPath: m_Name
       value: Sphere

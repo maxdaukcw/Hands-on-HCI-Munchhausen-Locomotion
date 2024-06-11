@@ -517,6 +517,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4001427370758552375, guid: 97322802205cfe445b7fb0344f913f4f, type: 3}
+      propertyPath: centerEye
+      value: 
+      objectReference: {fileID: 1419019672}
+    - target: {fileID: 4001427370758552375, guid: 97322802205cfe445b7fb0344f913f4f, type: 3}
       propertyPath: movementScript
       value: 
       objectReference: {fileID: 708204312}
