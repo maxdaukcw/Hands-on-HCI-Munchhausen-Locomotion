@@ -28,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
     bool useMovement = false;
     bool useJoystickControlls = true;
     public float speed = 5f;
+    
     void Start()
     {
         useJoystickControlls = gameManager.GetIsControllermovement();

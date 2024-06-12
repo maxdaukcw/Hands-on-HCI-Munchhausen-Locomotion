@@ -38,10 +38,12 @@ public class Cannonball : MonoBehaviour
         {
             case "Coin":
                 coinCount++;
+                other.gameObject.SetActive(false);
                 break;
 
             case "Goal":
                 goalCount++;
+                other.enabled = false;
                 break;
 
             case "Ground":
@@ -49,6 +51,7 @@ public class Cannonball : MonoBehaviour
                 break;
 
             case "Final Goal":
+                other.enabled = false;
                 movementScript.StopMovementOnFinish(true, coinCount, goalCount);
                 break;
 

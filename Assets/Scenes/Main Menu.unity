@@ -246,6 +246,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dabf3b7fd8e265d40a1a68fddd77c0e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  recordData: 0
+  input: {fileID: 551995841}
 --- !u!4 &551995840
 Transform:
   m_ObjectHideFlags: 0
@@ -326,7 +328,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 551995839}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: changeSceneToMain
+        m_MethodName: ChangeSceneToMain
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -334,7 +336,7 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 1
+          m_BoolArgument: 0
         m_CallState: 2
     m_ActionId: 8d3a636a-c3a9-4cc5-8958-9630bb2089c3
     m_ActionName: Input/MenuButton

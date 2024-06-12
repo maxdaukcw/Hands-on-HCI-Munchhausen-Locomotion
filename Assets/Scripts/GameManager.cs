@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -13,6 +14,11 @@ public class GameManager : MonoBehaviour
     
     private bool isControllermovement = false;
     private bool isListeningForButtonInput = true;
+
+    public PlayerInput input;
+    private InputAction primaryInput;
+    private InputAction secondaryInput;
+    private InputAction homeInput;
 
     // Start is called before the first frame update
     void Start()
@@ -26,6 +32,9 @@ public class GameManager : MonoBehaviour
             DontDestroyOnLoad(this);
             instance = this;
             SetUpFile();
+            primaryInput = input.actions.FindAction("PrimaryButton");
+            secondaryInput = input.actions.FindAction("SecondaryButton");
+            homeInput = input.actions.FindAction("MenuButton");
         }
     }
 
@@ -35,27 +44,22 @@ public class GameManager : MonoBehaviour
         
     }
 
-    public void ChangeSceneToMain(bool main)
+    public void ChangeSceneToMain(bool external)
     {
-        if(main)
+        if (external || homeInput.triggered)
         {
             SceneManager.LoadScene(0);
             isListeningForButtonInput = true;
-        }
-        else
-        {
-            SceneManager.LoadScene(1);
-            isListeningForButtonInput = false;
         }
     }
 
     public void SelectGameMode(bool useControllerMovement)
     {
-        if (isListeningForButtonInput)
+        if (isListeningForButtonInput && (primaryInput.triggered || secondaryInput.triggered))
         {
             isControllermovement = useControllerMovement;
             isListeningForButtonInput = false;
-            ChangeSceneToMain(false);
+            SceneManager.LoadScene(1);
         }
     }
 
