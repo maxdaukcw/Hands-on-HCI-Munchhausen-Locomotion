@@ -6,6 +6,8 @@ public class Cannonball : MonoBehaviour
 {
     int coinCount = 0;
     int goalCount = 0;
+    float goalDistanceToCenterSum = 0;
+    int obstacleCount = 0;
     public PlayerMovement movementScript;
 
     public Transform centerEye;
@@ -44,19 +46,40 @@ public class Cannonball : MonoBehaviour
             case "Goal":
                 goalCount++;
                 other.enabled = false;
+                goalDistanceToCenterSum += CalculateDistanceToCenter(other.gameObject.transform);
                 break;
 
             case "Ground":
-                movementScript.StopMovementOnFinish(false, coinCount, goalCount);
+                movementScript.StopMovementOnFinish(false, coinCount, goalCount, AverageDistanceToCenter(), obstacleCount);
                 break;
 
             case "Final Goal":
                 other.enabled = false;
-                movementScript.StopMovementOnFinish(true, coinCount, goalCount);
+                goalCount++;
+                goalDistanceToCenterSum += CalculateDistanceToCenter(other.gameObject.transform);
+                movementScript.StopMovementOnFinish(true, coinCount, goalCount, AverageDistanceToCenter(), obstacleCount);
+                break;
+
+            case "Obstacle":
+                obstacleCount++;
+                other.enabled = false;
                 break;
 
             default:
                 break;
         }
+    }
+
+    float CalculateDistanceToCenter(Transform goal)
+    {
+        Vector2 headPosition = new (centerEye.position.x, centerEye.position.y);
+        Vector2 goalPosition = new(goal.position.x, goal.position.y);
+        Vector2 distance = goalPosition - headPosition;
+        return distance.magnitude;
+    }
+
+    float AverageDistanceToCenter()
+    {
+        return goalDistanceToCenterSum / goalCount;
     }
 }

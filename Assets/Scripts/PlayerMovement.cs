@@ -102,7 +102,7 @@ public class PlayerMovement : MonoBehaviour
         } 
     }
 
-    public void StopMovementOnFinish(bool finish, int coinCount, int goalCount)
+    public void StopMovementOnFinish(bool finish, int coinCount, int goalCount, float goalAverageDistanceToCenter, int obstacleCount)
     {
         useMovement = false;
         canPauseAndUnpause = false;
@@ -119,6 +119,6 @@ public class PlayerMovement : MonoBehaviour
         }
         finishedMessage.text = message;
         finishedText.SetActive(true);
-        gameManager.WriteEntryInFile(finish, coinCount, goalCount);
+        gameManager.WriteEntryInFile(useJoystickControlls, finish, coinCount, goalCount, goalAverageDistanceToCenter, obstacleCount);
     }
 }

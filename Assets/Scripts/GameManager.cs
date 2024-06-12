@@ -83,11 +83,19 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void WriteEntryInFile(bool finish, int coinCount, int goalCount)
+    public void WriteEntryInFile(bool controllerMovement, bool finish, int coinCount, int goalCount, float goalAverageDistanceToCenter, int obstacleCount)
     {
         if (recordData)
         {
             string message = System.DateTime.Now.ToLongTimeString() + ":\n";
+            if (controllerMovement)
+            {
+                message += "Input Mode: Controller\n";
+            }
+            else
+            {
+                message += "Input Mode: Head Movement\n";
+            }
             if (finish)
             {
                 message += "Finished\n";
@@ -96,7 +104,7 @@ public class GameManager : MonoBehaviour
             {
                 message += "Not Finished\n";
             }
-            message += "Coins: " + coinCount + "\nGoals:" + goalCount + "\n";
+            message += "Coins: " + coinCount + "\nGoals: " + goalCount + "\nAverage Distance to Goal Center: " + goalAverageDistanceToCenter + "\nObstacles: " + obstacleCount + "\n";
             File.AppendAllText(filePath, message);
         }
         else

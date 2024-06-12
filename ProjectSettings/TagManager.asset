@@ -9,6 +9,7 @@ TagManager:
   - Goal
   - Ground
   - Final Goal
+  - Obstacle
   layers:
   - Default
   - TransparentFX
