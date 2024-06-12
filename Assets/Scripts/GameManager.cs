@@ -1,17 +1,32 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager instance;
+
+    public bool recordData = false;
+    private string filePath;
+    
     private bool isControllermovement = false;
     private bool isListeningForButtonInput = true;
 
     // Start is called before the first frame update
     void Start()
     {
-        DontDestroyOnLoad(this);
+        if (instance != null && instance != this)
+        {
+            Destroy(this.gameObject);
+        }
+        else
+        {
+            DontDestroyOnLoad(this);
+            instance = this;
+            SetUpFile();
+        }
     }
 
     // Update is called once per frame
@@ -20,12 +35,12 @@ public class GameManager : MonoBehaviour
         
     }
 
-    public void changeSceneToMain(bool main)
+    public void ChangeSceneToMain(bool main)
     {
         if(main)
         {
             SceneManager.LoadScene(0);
-            Destroy(this.gameObject);
+            isListeningForButtonInput = true;
         }
         else
         {
@@ -34,18 +49,55 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void selectGameMode(bool useControllerMovement)
+    public void SelectGameMode(bool useControllerMovement)
     {
         if (isListeningForButtonInput)
         {
             isControllermovement = useControllerMovement;
             isListeningForButtonInput = false;
-            changeSceneToMain(false);
+            ChangeSceneToMain(false);
         }
     }
 
-    public bool getIsControllermovement()
+    public bool GetIsControllermovement()
     {
         return isControllermovement;
+    }
+
+    void SetUpFile()
+    {
+        if (recordData)
+        {
+            Directory.CreateDirectory(Application.streamingAssetsPath + "/Munchhausen_Entry_Logs/");
+            string dateAndTime = System.DateTime.Now.ToString().Replace(':', '_').Replace('.', '_').Replace(' ', '-');
+            filePath = Application.streamingAssetsPath + "/Munchhausen_Entry_Logs/" + dateAndTime + ".txt";
+            File.Create(filePath);
+        }
+        else
+        {
+            Debug.Log("Would Create Entry Log");
+        }
+    }
+
+    public void WriteEntryInFile(bool finish, int coinCount, int goalCount)
+    {
+        if (recordData)
+        {
+            string message = System.DateTime.Now.ToLongTimeString() + ":\n";
+            if (finish)
+            {
+                message += "Finished\n";
+            }
+            else
+            {
+                message += "Not Finished\n";
+            }
+            message += "Coins: " + coinCount + "\nGoals:" + goalCount + "\n";
+            File.AppendAllText(filePath, message);
+        }
+        else
+        {
+            Debug.Log("Would Write Entry");
+        }
     }
 }

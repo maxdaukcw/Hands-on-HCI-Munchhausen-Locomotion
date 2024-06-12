@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
     bool isCountingDown = false;
 
     bool canPauseAndUnpause = true;
-    GameManager gameManager;
+    GameManager gameManager = GameManager.instance;
     public GameObject finishedText;
     public TextMeshProUGUI finishedMessage;
 
@@ -30,8 +30,7 @@ public class PlayerMovement : MonoBehaviour
     public float speed = 5f;
     void Start()
     {
-        gameManager = GameObject.FindGameObjectWithTag("Game Manager").GetComponent<GameManager>();
-        useJoystickControlls = gameManager.getIsControllermovement();
+        useJoystickControlls = gameManager.GetIsControllermovement();
         moveAction = input.actions.FindAction("JoystickControls");
         primaryAction = input.actions.FindAction("PrimaryButton");
     }
@@ -97,7 +96,7 @@ public class PlayerMovement : MonoBehaviour
             }
             else
             {
-                gameManager.changeSceneToMain(true);
+                gameManager.ChangeSceneToMain(true);
             }
         } 
     }
@@ -119,5 +118,6 @@ public class PlayerMovement : MonoBehaviour
         }
         finishedMessage.text = message;
         finishedText.SetActive(true);
+        gameManager.WriteEntryInFile(finish, coinCount, goalCount);
     }
 }
