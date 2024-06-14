@@ -35,6 +35,7 @@ public class Cannonball : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        Boundary boundary;
         string tag = other.tag;
         switch (tag)
         {
@@ -50,14 +51,14 @@ public class Cannonball : MonoBehaviour
                 break;
 
             case "Ground":
-                movementScript.StopMovementOnFinish(false, coinCount, goalCount, AverageDistanceToCenter(), obstacleCount);
+                OnRunFinished(PlayerMovement.Finish.ground);
                 break;
 
             case "Final Goal":
                 other.enabled = false;
                 goalCount++;
                 goalDistanceToCenterSum += CalculateDistanceToCenter(other.gameObject.transform);
-                movementScript.StopMovementOnFinish(true, coinCount, goalCount, AverageDistanceToCenter(), obstacleCount);
+                OnRunFinished(PlayerMovement.Finish.finished);
                 break;
 
             case "Obstacle":
@@ -65,9 +66,45 @@ public class Cannonball : MonoBehaviour
                 other.enabled = false;
                 break;
 
+            case "Boundary":
+                boundary = other.gameObject.GetComponentInParent<Boundary>();
+                boundary.StartCountingDown();
+                break;
+
+            case "Boundary Warning":
+                boundary = other.gameObject.GetComponentInParent<Boundary>();
+                boundary.OnWarningEnter();
+                break;
+
             default:
                 break;
         }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        Boundary boundary;
+        string tag = other.tag;
+        switch (tag)
+        {
+            case "Boundary":
+                boundary = other.gameObject.GetComponentInParent<Boundary>();
+                boundary.StopCountingDown();
+                break;
+
+            case "Boundary Warning":
+                boundary = other.gameObject.GetComponent<Boundary>();
+                boundary.OnWarningExit();
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    public void OnRunFinished(PlayerMovement.Finish finish)
+    {
+        movementScript.StopMovementOnFinish(finish, coinCount, goalCount, AverageDistanceToCenter(), obstacleCount);
     }
 
     float CalculateDistanceToCenter(Transform goal)

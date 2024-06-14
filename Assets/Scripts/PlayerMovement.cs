@@ -28,6 +28,11 @@ public class PlayerMovement : MonoBehaviour
     bool useMovement = false;
     bool useJoystickControlls = true;
     public float speed = 5f;
+
+    public enum Finish
+    {
+        finished, ground, boundary
+    }
     
     void Start()
     {
@@ -102,23 +107,39 @@ public class PlayerMovement : MonoBehaviour
         } 
     }
 
-    public void StopMovementOnFinish(bool finish, int coinCount, int goalCount, float goalAverageDistanceToCenter, int obstacleCount)
+    public void StopMovementOnFinish(Finish finish, int coinCount, int goalCount, float goalAverageDistanceToCenter, int obstacleCount)
     {
         useMovement = false;
         canPauseAndUnpause = false;
         startAndStopText.SetActive(false);
         countdownText.SetActive(false);
         string message = "You passed "+goalCount+" Goals\nand\ncollected "+coinCount+" Coins\n\nPress \"A\" / \"X\" / \"Home\" to Return to Menu";
-        if (finish)
+        bool finished = false;
+        switch (finish)
         {
-            message = "You finished the parkour\n\n" + message;
-        }
-        else
-        {
-            message = "You hit the ground\n\n" + message;
+            case Finish.finished:
+                message = "You finished the parkour\n\n" + message;
+                finished = true;
+                break;
+
+            case Finish.ground:
+                message = "You hit the ground\n\n" + message;
+                break;
+
+            case Finish.boundary:
+                message = "You left the parkour\n\n" + message; 
+                break;
+
+            default:
+                break;
         }
         finishedMessage.text = message;
         finishedText.SetActive(true);
-        gameManager.WriteEntryInFile(useJoystickControlls, finish, coinCount, goalCount, goalAverageDistanceToCenter, obstacleCount);
+        gameManager.WriteEntryInFile(useJoystickControlls, finished, coinCount, goalCount, goalAverageDistanceToCenter, obstacleCount);
+    }
+
+    public bool IsMoving()
+    {
+        return useMovement;
     }
 }

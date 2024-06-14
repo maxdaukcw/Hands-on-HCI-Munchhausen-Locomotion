@@ -10,6 +10,8 @@ TagManager:
   - Ground
   - Final Goal
   - Obstacle
+  - Boundary
+  - Boundary Warning
   layers:
   - Default
   - TransparentFX
@@ -17,7 +19,7 @@ TagManager:
   - HiddenMesh
   - Water
   - UI
-  - 
+  - Parkour
   - 
   - 
   - 

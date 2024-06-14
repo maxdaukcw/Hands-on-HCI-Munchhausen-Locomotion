@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2591615348729805499}
   - component: {fileID: 1883875104946185153}
   - component: {fileID: 2153806230583520138}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Goal
   m_TagString: Goal
   m_Icon: {fileID: 0}
@@ -115,7 +115,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1160651180766403676}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Goal
   m_TagString: Goal
   m_Icon: {fileID: 0}
