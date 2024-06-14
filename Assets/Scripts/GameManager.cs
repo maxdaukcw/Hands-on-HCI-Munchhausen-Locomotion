@@ -72,9 +72,9 @@ public class GameManager : MonoBehaviour
     {
         if (recordData)
         {
-            Directory.CreateDirectory(Application.streamingAssetsPath + "/Munchhausen_Entry_Logs/");
-            string dateAndTime = System.DateTime.Now.ToString().Replace(':', '_').Replace('.', '_').Replace(' ', '-');
-            filePath = Application.streamingAssetsPath + "/Munchhausen_Entry_Logs/" + dateAndTime + ".txt";
+            Directory.CreateDirectory(Application.persistentDataPath + "/Munchhausen_Entry_Logs/");
+            string dateAndTime = System.DateTime.Now.ToString().Replace('/', '_').Replace(':', '_').Replace('.', '_').Replace(' ', '-');
+            filePath = Application.persistentDataPath + "/Munchhausen_Entry_Logs/" + dateAndTime + ".txt";
             File.Create(filePath);
         }
         else
@@ -87,25 +87,30 @@ public class GameManager : MonoBehaviour
     {
         if (recordData)
         {
-            string message = System.DateTime.Now.ToLongTimeString() + ":\n";
+            string[] message = new string[8];
+            message[0] = System.DateTime.Now.ToLongTimeString() + ":";
             if (controllerMovement)
             {
-                message += "Input Mode: Controller\n";
+                message[1] = "Input Mode: Controller";
             }
             else
             {
-                message += "Input Mode: Head Movement\n";
+                message[1] = "Input Mode: Head Movement";
             }
             if (finish)
             {
-                message += "Finished\n";
+                message[2] = "Finished";
             }
             else
             {
-                message += "Not Finished\n";
+                message[2] = "Not Finished";
             }
-            message += "Coins: " + coinCount + "\nGoals: " + goalCount + "\nAverage Distance to Goal Center: " + goalAverageDistanceToCenter + "\nObstacles: " + obstacleCount + "\n";
-            File.AppendAllText(filePath, message);
+            message[3] = "Coins: " + coinCount;
+            message[4] = "Goals: " + goalCount;
+            message[5] = "Average Distance to Goal Center: " + goalAverageDistanceToCenter;
+            message[6] = "Obstacles: " + obstacleCount;
+            message[7] = "";
+            File.AppendAllLines(filePath, message);
         }
         else
         {
