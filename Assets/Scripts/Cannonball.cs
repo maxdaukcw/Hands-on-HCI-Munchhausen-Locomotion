@@ -55,7 +55,7 @@ public class Cannonball : MonoBehaviour
                 break;
 
             case "Final Goal":
-                other.enabled = false;
+                other.gameObject.SetActive(false);
                 goalCount++;
                 goalDistanceToCenterSum += CalculateDistanceToCenter(other.gameObject.transform);
                 OnRunFinished(PlayerMovement.Finish.finished);

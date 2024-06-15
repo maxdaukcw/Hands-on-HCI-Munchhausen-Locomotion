@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
     bool isCountingDown = false;
 
     bool canPauseAndUnpause = true;
-    GameManager gameManager = GameManager.instance;
+    readonly GameManager gameManager = GameManager.instance;
     public GameObject finishedText;
     public TextMeshProUGUI finishedMessage;
 
@@ -28,6 +28,10 @@ public class PlayerMovement : MonoBehaviour
     bool useMovement = false;
     bool useJoystickControlls = true;
     public float speed = 5f;
+
+    public float degreeOfMotion = 60f;
+    float magicNumber = 3f;
+    float magicEquation = 0.866f;
 
     public enum Finish
     {
@@ -39,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
         useJoystickControlls = gameManager.GetIsControllermovement();
         moveAction = input.actions.FindAction("JoystickControls");
         primaryAction = input.actions.FindAction("PrimaryButton");
+        CalculateMagicNumbers();
     }
 
     // Update is called once per frame
@@ -51,11 +56,11 @@ public class PlayerMovement : MonoBehaviour
                 Vector2 inputVector;
                 if (useJoystickControlls)
                 {
-                    inputVector = moveAction.ReadValue<Vector2>();
+                    inputVector = moveAction.ReadValue<Vector2>() / magicNumber; // calculation /magicNumber needed to scale input to degreeOfMotion° field of motion
                 }
                 else
                 {
-                    inputVector = new(head.forward.x, head.forward.y);
+                    inputVector = new(Mathf.Clamp(head.forward.x, -magicEquation, magicEquation), Mathf.Clamp(head.forward.y, -magicEquation, magicEquation)); //input is clamped within degreeOfMotion° field of motion
                 }
                 Vector3 direction = new(inputVector.x, inputVector.y, 1f);
                 direction = -speed * Time.deltaTime * direction; // negative speed needed because we move the parkour and not the player
@@ -141,5 +146,11 @@ public class PlayerMovement : MonoBehaviour
     public bool IsMoving()
     {
         return useMovement;
+    }
+
+    void CalculateMagicNumbers()
+    {
+        magicNumber = 180 / degreeOfMotion;
+        magicEquation = Mathf.Sqrt(magicNumber) / 2;
     }
 }
