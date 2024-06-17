@@ -93,7 +93,7 @@ public class Cannonball : MonoBehaviour
                 break;
 
             case "Boundary Warning":
-                boundary = other.gameObject.GetComponent<Boundary>();
+                boundary = other.gameObject.GetComponentInParent<Boundary>();
                 boundary.OnWarningExit();
                 break;
 

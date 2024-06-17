@@ -56,7 +56,7 @@ public class PlayerMovement : MonoBehaviour
                 Vector2 inputVector;
                 if (useJoystickControlls)
                 {
-                    inputVector = moveAction.ReadValue<Vector2>() / magicNumber; // calculation /magicNumber needed to scale input to degreeOfMotion° field of motion
+                    inputVector = moveAction.ReadValue<Vector2>() * magicEquation; // calculation *magicNumber needed to scale input to degreeOfMotion° field of motion
                 }
                 else
                 {
