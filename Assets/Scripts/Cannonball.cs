@@ -15,6 +15,9 @@ public class Cannonball : MonoBehaviour
     public Transform center;
     public BoxCollider colliderVolume;
     public float centerEyeToHeadDistance = 0.2f;
+
+    public AudioSource audioSource;
+    public AudioClip[] audioClips;
     
     // Start is called before the first frame update
     void Start()
@@ -42,16 +45,19 @@ public class Cannonball : MonoBehaviour
             case "Coin":
                 coinCount++;
                 other.gameObject.SetActive(false);
+                PlaySound(0);
                 break;
 
             case "Goal":
                 goalCount++;
                 other.enabled = false;
                 goalDistanceToCenterSum += CalculateDistanceToCenter(other.gameObject.transform);
+                PlaySound(1);
                 break;
 
             case "Ground":
                 OnRunFinished(PlayerMovement.Finish.ground);
+                PlaySound(2);
                 break;
 
             case "Final Goal":
@@ -59,11 +65,13 @@ public class Cannonball : MonoBehaviour
                 goalCount++;
                 goalDistanceToCenterSum += CalculateDistanceToCenter(other.gameObject.transform);
                 OnRunFinished(PlayerMovement.Finish.finished);
+                PlaySound(3);
                 break;
 
             case "Obstacle":
                 obstacleCount++;
                 other.enabled = false;
+                PlaySound(4);
                 break;
 
             case "Boundary":
@@ -118,5 +126,11 @@ public class Cannonball : MonoBehaviour
     float AverageDistanceToCenter()
     {
         return goalDistanceToCenterSum / goalCount;
+    }
+
+    void PlaySound(int i)
+    {
+        audioSource.clip = audioClips[i];
+        audioSource.Play();
     }
 }

@@ -33,6 +33,9 @@ public class PlayerMovement : MonoBehaviour
     float magicNumber = 3f;
     float magicEquation = 0.866f;
 
+    public AudioSource audioSource;
+    public AudioClip failureSound;
+
     public enum Finish
     {
         finished, ground, boundary
@@ -82,6 +85,7 @@ public class PlayerMovement : MonoBehaviour
                         startAndStopText.SetActive(false);
                         countdownText.SetActive(false);
                         useMovement = true;
+                        audioSource.Play();
                     }
                 }
             }
@@ -98,6 +102,7 @@ public class PlayerMovement : MonoBehaviour
                 {
                     useMovement = false;
                     startAndStopText.SetActive(true);
+                    audioSource.Stop();
                 }
                 else
                 {
@@ -118,6 +123,7 @@ public class PlayerMovement : MonoBehaviour
         canPauseAndUnpause = false;
         startAndStopText.SetActive(false);
         countdownText.SetActive(false);
+        audioSource.Stop();
         string message = "You passed "+goalCount+" Goals\nand\ncollected "+coinCount+" Coins\n\nPress \"A\" / \"X\" / \"Home\" to Return to Menu";
         bool finished = false;
         switch (finish)
@@ -137,6 +143,12 @@ public class PlayerMovement : MonoBehaviour
 
             default:
                 break;
+        }
+        if (!finished)
+        {
+            audioSource.clip = failureSound;
+            audioSource.loop = false;
+            audioSource.PlayDelayed(0.25f);
         }
         finishedMessage.text = message;
         finishedText.SetActive(true);
