@@ -49,6 +49,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         useJoystickControlls = gameManager.GetIsControllermovement();
+        speed *= gameManager.GetSecretSpeedFactor();
         moveAction = input.actions.FindAction("JoystickControls");
         primaryAction = input.actions.FindAction("PrimaryButton");
         CalculateMagicNumbers();

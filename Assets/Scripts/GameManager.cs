@@ -22,6 +22,9 @@ public class GameManager : MonoBehaviour
 
     public Cannonball cannonball;
 
+    private float secretSpeedFactor = 1f;
+    private InputAction secretInput;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -37,6 +40,7 @@ public class GameManager : MonoBehaviour
             primaryInput = input.actions.FindAction("PrimaryButton");
             secondaryInput = input.actions.FindAction("SecondaryButton");
             homeInput = input.actions.FindAction("MenuButton");
+            secretInput = input.actions.FindAction("SideBumper");
         }
     }
 
@@ -61,17 +65,29 @@ public class GameManager : MonoBehaviour
 
     public void SelectGameMode(bool useControllerMovement)
     {
-        if (isListeningForButtonInput && (primaryInput.triggered || secondaryInput.triggered))
+        if (isListeningForButtonInput)
         {
-            isControllermovement = useControllerMovement;
-            isListeningForButtonInput = false;
-            SceneManager.LoadScene(1);
+            if (primaryInput.triggered || secondaryInput.triggered)
+            {
+                isControllermovement = useControllerMovement;
+                isListeningForButtonInput = false;
+                SceneManager.LoadScene(1);
+            }
+            if (primaryInput.IsPressed() && secondaryInput.IsPressed() && secretInput.IsPressed())
+            {
+                secretSpeedFactor = 2f;
+            }
         }
     }
 
     public bool GetIsControllermovement()
     {
         return isControllermovement;
+    }
+
+    public float GetSecretSpeedFactor()
+    {
+        return secretSpeedFactor;
     }
 
     void SetUpFile()
