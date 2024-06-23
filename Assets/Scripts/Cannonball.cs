@@ -8,6 +8,12 @@ public class Cannonball : MonoBehaviour
     int goalCount = 0;
     float goalDistanceToCenterSum = 0;
     int obstacleCount = 0;
+    bool enteredObstacleThisFrame = false;
+    int inNObstacles = 0;
+    float obstacleTime = 0f;
+    bool leftBoundaryThisFrame = false;
+    int isOutsideOfNBoundaries = 0;
+    float boundaryTime = 0f;
     public PlayerMovement movementScript;
 
     public Transform centerEye;
@@ -28,12 +34,8 @@ public class Cannonball : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Vector3 tipOfHead = centerEye.position + (centerEye.position - cannonball.position).normalized * centerEyeToHeadDistance;
-        Vector3 middle = cannonball.position + (tipOfHead - cannonball.position ) / 2f;
-        Vector3 cannonballToTip = tipOfHead - cannonball.position;
-        float colliderLength = cannonballToTip.magnitude;
-        colliderVolume.size = new Vector3(0.5f, colliderLength, 0.5f);
-        center.SetPositionAndRotation(middle,  Quaternion.FromToRotation(cannonball.position, cannonballToTip));
+        UpdateCollider();
+        UpdateTimers();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -69,12 +71,16 @@ public class Cannonball : MonoBehaviour
                 break;
 
             case "Obstacle":
+                enteredObstacleThisFrame = inNObstacles == 0;
                 obstacleCount++;
-                other.enabled = false;
+                inNObstacles++;
+                //other.enabled = false;
                 PlaySound(4);
                 break;
 
             case "Boundary":
+                leftBoundaryThisFrame = isOutsideOfNBoundaries == 0;
+                isOutsideOfNBoundaries++;
                 boundary = other.gameObject.GetComponentInParent<Boundary>();
                 boundary.StartCountingDown();
                 break;
@@ -95,7 +101,12 @@ public class Cannonball : MonoBehaviour
         string tag = other.tag;
         switch (tag)
         {
+            case "Obstacle":
+                inNObstacles--;
+                break;
+            
             case "Boundary":
+                isOutsideOfNBoundaries--;
                 boundary = other.gameObject.GetComponentInParent<Boundary>();
                 boundary.StopCountingDown();
                 break;
@@ -110,9 +121,39 @@ public class Cannonball : MonoBehaviour
         }
     }
 
+    void UpdateCollider()
+    {
+        Vector3 tipOfHead = centerEye.position + (centerEye.position - cannonball.position).normalized * centerEyeToHeadDistance;
+        Vector3 middle = cannonball.position + (tipOfHead - cannonball.position) / 2f;
+        Vector3 cannonballToTip = tipOfHead - cannonball.position;
+        float colliderLength = cannonballToTip.magnitude;
+        colliderVolume.size = new Vector3(0.5f, colliderLength, 0.5f);
+        center.SetPositionAndRotation(middle, Quaternion.FromToRotation(cannonball.position, cannonballToTip));
+    }
+
+    void UpdateTimers()
+    {
+        if (inNObstacles > 0 && !enteredObstacleThisFrame)
+        {
+            obstacleTime += Time.deltaTime;
+        }
+        if (isOutsideOfNBoundaries > 0 && !leftBoundaryThisFrame)
+        {
+            boundaryTime += Time.deltaTime;
+        }
+        if (enteredObstacleThisFrame)
+        {
+            enteredObstacleThisFrame = false;
+        }
+        if (leftBoundaryThisFrame)
+        {
+            leftBoundaryThisFrame = false;
+        }
+    }
+
     public void OnRunFinished(PlayerMovement.Finish finish)
     {
-        movementScript.StopMovementOnFinish(finish, coinCount, goalCount, AverageDistanceToCenter(), obstacleCount);
+        movementScript.StopMovementOnFinish(finish, coinCount, goalCount, AverageDistanceToCenter(), obstacleCount, obstacleTime, boundaryTime);
     }
 
     float CalculateDistanceToCenter(Transform goal)

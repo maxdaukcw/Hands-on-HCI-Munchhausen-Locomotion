@@ -33,12 +33,14 @@ public class PlayerMovement : MonoBehaviour
     float magicNumber = 3f;
     float magicEquation = 0.866f;
 
+    float movementTimer = 0f;
+
     public AudioSource audioSource;
     public AudioClip failureSound;
 
     public enum Finish
     {
-        finished, ground, boundary
+        finished, ground, boundary, quit
     }
     
     void Start()
@@ -59,7 +61,7 @@ public class PlayerMovement : MonoBehaviour
                 Vector2 inputVector;
                 if (useJoystickControlls)
                 {
-                    inputVector = moveAction.ReadValue<Vector2>() * magicEquation; // calculation *magicNumber needed to scale input to degreeOfMotion° field of motion
+                    inputVector = moveAction.ReadValue<Vector2>() * magicEquation; // calculation *magicEquation needed to scale input to degreeOfMotion° field of motion
                 }
                 else
                 {
@@ -68,6 +70,7 @@ public class PlayerMovement : MonoBehaviour
                 Vector3 direction = new(inputVector.x, inputVector.y, 1f);
                 direction = -speed * Time.deltaTime * direction; // negative speed needed because we move the parkour and not the player
                 parkour.position += direction;
+                movementTimer += Time.deltaTime;
             }
             else
             {
@@ -117,7 +120,7 @@ public class PlayerMovement : MonoBehaviour
         } 
     }
 
-    public void StopMovementOnFinish(Finish finish, int coinCount, int goalCount, float goalAverageDistanceToCenter, int obstacleCount)
+    public void StopMovementOnFinish(Finish finish, int coinCount, int goalCount, float goalAverageDistanceToCenter, int obstacleCount, float obstacleTime, float boundaryTime)
     {
         useMovement = false;
         canPauseAndUnpause = false;
@@ -152,7 +155,7 @@ public class PlayerMovement : MonoBehaviour
         }
         finishedMessage.text = message;
         finishedText.SetActive(true);
-        gameManager.WriteEntryInFile(useJoystickControlls, finished, coinCount, goalCount, goalAverageDistanceToCenter, obstacleCount);
+        gameManager.WriteEntryInFile(useJoystickControlls, finish, coinCount, goalCount, goalAverageDistanceToCenter, obstacleCount, obstacleTime, boundaryTime, movementTimer);
     }
 
     public bool IsMoving()

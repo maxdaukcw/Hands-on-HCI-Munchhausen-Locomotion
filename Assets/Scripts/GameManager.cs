@@ -83,38 +83,54 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void WriteEntryInFile(bool controllerMovement, bool finish, int coinCount, int goalCount, float goalAverageDistanceToCenter, int obstacleCount)
+    public void WriteEntryInFile(bool controllerMovement, PlayerMovement.Finish finish, int coinCount, int goalCount, float goalAverageDistanceToCenter, int obstacleCount, float obstacleTime, float boundaryTime, float totalTime)
     {
-        if (recordData)
+        string[] message = new string[11];
+        message[0] = System.DateTime.Now.ToLongTimeString() + ":";
+        if (controllerMovement)
         {
-            string[] message = new string[8];
-            message[0] = System.DateTime.Now.ToLongTimeString() + ":";
-            if (controllerMovement)
-            {
-                message[1] = "Input Mode: Controller";
-            }
-            else
-            {
-                message[1] = "Input Mode: Head Movement";
-            }
-            if (finish)
-            {
+            message[1] = "Input Mode: Controller";
+        }
+        else
+        {
+            message[1] = "Input Mode: Head Movement";
+        }
+        switch (finish)
+        {
+            case PlayerMovement.Finish.finished:
                 message[2] = "Finished";
-            }
-            else
-            {
-                message[2] = "Not Finished";
-            }
-            message[3] = "Coins: " + coinCount;
-            message[4] = "Goals: " + goalCount;
-            message[5] = "Average Distance to Goal Center: " + goalAverageDistanceToCenter;
-            message[6] = "Obstacles: " + obstacleCount;
-            message[7] = "";
+                break;
+            case PlayerMovement.Finish.ground:
+                message[2] = "Not Finished (Ground Hit)";
+                break;
+            case PlayerMovement.Finish.boundary:
+                message[2] = "Not Finished (Boundary Left)";
+                break;
+            case PlayerMovement.Finish.quit:
+                message[2] = "Quit";
+                break;
+            default:
+                break;
+        }
+        message[3] = "Coins: " + coinCount;
+        message[4] = "Goals: " + goalCount;
+        message[5] = "Average Distance to Goal Center: " + goalAverageDistanceToCenter;
+        message[6] = "Obstacles: " + obstacleCount;
+        message[7] = "Time spent in Obstacles: " + obstacleTime;
+        message[8] = "Time spent outside of Boundary: " + boundaryTime;
+        message[9] = "Total Time: " + totalTime;
+        message[10] = "";
+        if (recordData)
+        { 
             File.AppendAllLines(filePath, message);
         }
         else
         {
             Debug.Log("Would Write Entry");
+            foreach (string item in message)
+            {
+                Debug.Log(item);
+            }
         }
     }
 }
