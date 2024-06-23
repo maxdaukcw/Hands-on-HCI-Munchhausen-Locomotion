@@ -60,6 +60,7 @@ public class GameManager : MonoBehaviour
         {
             SceneManager.LoadScene(0);
             isListeningForButtonInput = true;
+            secretSpeedFactor = 1f;
         }
     }
 
@@ -67,15 +68,21 @@ public class GameManager : MonoBehaviour
     {
         if (isListeningForButtonInput)
         {
-            if (primaryInput.triggered || secondaryInput.triggered)
+            if (secretInput.IsPressed())
             {
-                isControllermovement = useControllerMovement;
-                isListeningForButtonInput = false;
-                SceneManager.LoadScene(1);
+                if (primaryInput.IsPressed() && secondaryInput.IsPressed())
+                {
+                    secretSpeedFactor = 2f;
+                } 
             }
-            if (primaryInput.IsPressed() && secondaryInput.IsPressed() && secretInput.IsPressed())
+            else
             {
-                secretSpeedFactor = 2f;
+                if (primaryInput.triggered || secondaryInput.triggered)
+                {
+                    isControllermovement = useControllerMovement;
+                    isListeningForButtonInput = false;
+                    SceneManager.LoadScene(1);
+                }
             }
         }
     }

@@ -453,7 +453,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5308101100265634105, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 273.5
+      value: 387.9
       objectReference: {fileID: 0}
     - target: {fileID: 5308101100265634105, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -487,6 +487,18 @@ PrefabInstance:
       propertyPath: cannonball
       value: 
       objectReference: {fileID: 1077217456}
+    - target: {fileID: 7296295191167038276, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.934136
+      objectReference: {fileID: 0}
+    - target: {fileID: 7296295191167038276, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -10.55816
+      objectReference: {fileID: 0}
+    - target: {fileID: 7296295191167038276, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 13.28094
+      objectReference: {fileID: 0}
     - target: {fileID: 7416037964334056997, guid: 5d5e09fa867b55c45b0364494f86cb2c, type: 3}
       propertyPath: maxTimer
       value: 0
