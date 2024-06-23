@@ -28,7 +28,7 @@ public class Cannonball : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        GameManager.instance.cannonball = this;
     }
 
     // Update is called once per frame

@@ -20,6 +20,8 @@ public class GameManager : MonoBehaviour
     private InputAction secondaryInput;
     private InputAction homeInput;
 
+    public Cannonball cannonball;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -46,6 +48,10 @@ public class GameManager : MonoBehaviour
 
     public void ChangeSceneToMain(bool external)
     {
+        if (homeInput.triggered && SceneManager.GetActiveScene().name == "Level")
+        {
+            cannonball.OnRunFinished(PlayerMovement.Finish.quit);
+        }
         if (external || homeInput.triggered)
         {
             SceneManager.LoadScene(0);

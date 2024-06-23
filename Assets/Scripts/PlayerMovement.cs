@@ -38,6 +38,9 @@ public class PlayerMovement : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip failureSound;
 
+    bool playCannonShotSound = true;
+    public AudioSource cannonShotSource;
+
     public enum Finish
     {
         finished, ground, boundary, quit
@@ -89,6 +92,11 @@ public class PlayerMovement : MonoBehaviour
                         countdownText.SetActive(false);
                         useMovement = true;
                         audioSource.Play();
+                        if (playCannonShotSound)
+                        {
+                            cannonShotSource.Play();
+                            playCannonShotSound = false;
+                        }
                     }
                 }
             }
